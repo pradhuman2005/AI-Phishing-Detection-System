@@ -21,6 +21,10 @@ The dashboard runs at [http://localhost:5173](http://localhost:5173) and connect
 ---
 
 ## 📌 Dashboard Capabilities
-- **Real-Time Threat Feed**: Visual badges for `Phishing`, `Suspicious`, and `Safe`.
+- **Real-Time Threat Feed**: Visual pill badges for `Phishing`, `Suspicious`, and `Safe`.
+- **Search & Filtering**: Instant search by subject, sender, or report ID plus classification tabs.
+- **API Status & Refresh**: Displays live backend connectivity (`Live API Connected` vs. `Offline Demo Preview`) with manual refresh.
 - **KPI Metrics**: Total emails scanned, high-risk detection rate, and average threat score.
-- **Detailed Threat Inspection Modal**: View extracted Gemini rationale, flagged URLs, and firewall mitigation recommendations.
+- **Detailed Threat Inspection Modal**: View extracted Gemini rationale, VirusTotal URL/file hit counts, flagged URLs, and mitigation recommendations (`Esc` to close).
+
+Set `VITE_API_BASE_URL` in `.env` (see root `.env.example`) to point at a non-default FastAPI backend URL.

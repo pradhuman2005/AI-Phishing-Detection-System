@@ -84,6 +84,22 @@ class TestFrontendAndConfig(unittest.TestCase):
         self.assertTrue(env_ex.is_file(), "Missing .env.example")
         self.assertIn("VIRUSTOTAL_API_KEY=", env_ex.read_text(encoding="utf-8"))
 
+    def test_extension_manifest_and_options_page(self) -> None:
+        manifest_path = REPO_ROOT / "extension" / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self.assertEqual(manifest.get("manifest_version"), 3)
+        options_rel = manifest.get("options_page")
+        self.assertTrue(options_rel, "manifest.json missing options_page")
+        options_path = REPO_ROOT / "extension" / options_rel
+        self.assertTrue(options_path.is_file(), f"Missing options page: {options_path}")
+        options_html = options_path.read_text(encoding="utf-8")
+        self.assertIn("<!doctype html>", options_html.lower())
+        for elem_id in ('id="url"', 'id="token"', 'id="save"', 'id="msg"'):
+            self.assertIn(elem_id, options_html)
+        for size, icon_rel in manifest.get("icons", {}).items():
+            icon_path = REPO_ROOT / "extension" / icon_rel
+            self.assertTrue(icon_path.is_file(), f"Missing icon for {size}px: {icon_path}")
+
 
 class TestBackendAndPythonSyntax(unittest.TestCase):
     def test_python_files_compile(self) -> None:
