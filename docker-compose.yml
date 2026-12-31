@@ -10,6 +10,7 @@ services:
       - N8N_PROTOCOL=http
       - GENERIC_TIMEZONE=Asia/Kolkata
       - TZ=Asia/Kolkata
+      - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY:-}
     volumes:
       - n8n_data:/home/node/.n8n
     restart: unless-stopped

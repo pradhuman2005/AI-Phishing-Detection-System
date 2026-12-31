@@ -13,7 +13,7 @@
           "parameters": [
             {
               "name": "x-apikey",
-              "value": "cd936fc9582a589d6544d4d40e4d7d52778f06977903828d19c042f5430e2dcd"
+              "value": "={{ $env.VIRUSTOTAL_API_KEY }}"
             }
           ]
         },
@@ -37,7 +37,7 @@
           "parameters": [
             {
               "name": "x-apikey",
-              "value": "cd936fc9582a589d6544d4d40e4d7d52778f06977903828d19c042f5430e2dcd"
+              "value": "={{ $env.VIRUSTOTAL_API_KEY }}"
             }
           ]
         },
@@ -71,7 +71,7 @@
           "parameters": [
             {
               "name": "x-apikey",
-              "value": "cd936fc9582a589d6544d4d40e4d7d52778f06977903828d19c042f5430e2dcd"
+              "value": "={{ $env.VIRUSTOTAL_API_KEY }}"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "parameters": [
             {
               "name": "x-apikey",
-              "value": "cd936fc9582a589d6544d4d40e4d7d52778f06977903828d19c042f5430e2dcd"
+              "value": "={{ $env.VIRUSTOTAL_API_KEY }}"
             }
           ]
         },
